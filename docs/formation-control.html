@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I gave the robots time to turn before cruising and calibrated motor pulses for each robot to reduce low-speed oscillations.">
+  <title>Multi-robot formation control · Yanchao Jiang</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link href="assets/site.css?v=3" rel="stylesheet">
+  <script src="assets/site.js?v=3" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <div class="brand">
+        <a href="index.html" aria-label="Yanchao Jiang home">YJ<span>.</span></a>
+        <button class="mascot-button" type="button" aria-haspopup="dialog" aria-label="Enlarge the robot arm and sheep illustration" title="View illustration"><svg viewBox="0 0 240 240" fill="none" class="mascot" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="round"><circle cx="120" cy="120" r="119"/></clipPath>
+    <linearGradient id="sky" x2="0.2" y2="1">
+      <stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--wash)"/>
+    </linearGradient>
+    <pattern id="dots" x="1" y="2" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="var(--accent)" opacity=".2"/>
+    </pattern>
+  </defs>
+  <g id="sheep-art" clip-path="url(#round)">
+    <rect width="240" height="240" fill="url(#sky)"/>
+    <path d="M0 100 180 0H0ZM240 95l-90 90h90Z" fill="url(#dots)"/>
+    <g stroke="var(--accent)" stroke-width="1.2" opacity=".52" stroke-linecap="round">
+      <path d="M12 162C-15 86 120-1 202 50c57 35 14 118-70 138" stroke-dasharray="4 5"/>
+      <path d="M49 59v12m-6-6h12m151 48v10m-5-5h10M131 19v9m-4.5-4.5h9"/>
+    </g>
+    <circle cx="55" cy="52" r="3.3" fill="var(--accent)"/>
+    <path fill="#ffbf64" d="M191 54q1.5 11 11 12-10 1-11 12-2-11-11-12 10-1 11-12ZM32 125q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8Z"/>
+    <path d="M0 193h240v47H0" fill="var(--sky)"/>
+    <path d="M0 193h240" stroke="var(--accent)" stroke-width="1.7"/>
+    <ellipse cx="122" cy="201" rx="99" ry="7" fill="var(--accent)" opacity=".16"/>
+    <g stroke="var(--ink-art)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Base and shoulder -->
+      <path d="M46 182v-18c0-8 9-14 21-14s21 6 21 14v18" fill="var(--accent)"/>
+      <path d="M60 174 44 105q-3-13 11-17c11-4 18 3 20 10l8 72Z" fill="#fffdf4"/>
+      <path d="M67 111l11 52m-21-42 5 29" stroke="var(--mid)" stroke-width="4"/>
+      <path d="M49 179v-12c0-21 35-23 35 0v12Z" fill="#fffdf4"/>
+      <circle cx="66.5" cy="166" r="8" fill="var(--accent)"/>
+      <path d="M45 178h43l10 13v7H34v-7Z" fill="#fffdf4"/>
+      <path d="M35 191h62v7H35z" fill="var(--accent)"/>
+      <path d="M49 184h10" stroke="var(--accent)" stroke-width="3"/>
+      <path d="M44 145c-9-34-25-47 6-67 19-13 51-50 78-32" fill="none"/>
+      <!-- Elbow and upper links -->
+      <path d="M46 91l52-48c13-12 36 4 24 20l-54 50Z" fill="#fffdf4"/>
+      <path d="m73 100 42-40-9-4-42 38" fill="var(--mid)" stroke="none"/>
+      <path d="M72 80 94 60" stroke-width="3.6" stroke="var(--accent)"/>
+      <circle cx="57" cy="102" r="17" fill="var(--accent)"/>
+      <circle cx="57" cy="102" r="9" fill="#fffdf4"/>
+      <circle cx="57" cy="102" r="3.2" stroke="none" fill="var(--ink-art)"/>
+      <path d="M115 40c13-2 34 11 42 27l-8 15-46-16Z" fill="var(--accent)"/>
+      <path d="m118 43 42 24-11 17-40-21Z" fill="#fffdf4"/>
+      <circle cx="110" cy="55" r="15.5" fill="var(--accent)"/>
+      <circle cx="110" cy="55" r="8" fill="#fffdf4"/>
+      <circle cx="110" cy="55" r="2.9" fill="var(--ink-art)" stroke="none"/>
+      <path d="m135 61 9 5" stroke-width="3.3" stroke="var(--mid)"/>
+      <!-- Wrist and fingers -->
+      <circle cx="157" cy="78" r="11.5" fill="#fffdf4"/>
+      <circle cx="157" cy="78" r="4.8" fill="var(--accent)"/>
+      <path d="M151 88v8h12v-8" fill="var(--ink-art)"/>
+      <path d="m149 99-13 12 4 13 5-2-1-9 11-9m10-5 13 12-4 13-5-2 1-9-11-9" fill="#fffdf4"/>
+      <rect x="143" y="93" width="28" height="12" rx="3.3" fill="var(--accent)"/>
+      <path d="M154 99h6" stroke="#fffdf4" stroke-width="2"/>
+      <!-- A lamb at the end of the reach -->
+      <path d="M130 184h13v14h-13zm38 0h13v14h-13Z" fill="var(--ink-art)"/>
+      <path d="M124 173c-12-4-10-16-3-21-4-10 4-20 15-19 3-10 18-11 23-3 9-8 22-4 24 6 10-1 17 7 14 17 11 6 9 19 0 22 3 10-5 17-16 14-5 7-19 6-23 0-8 8-18 5-20 0-9 3-18-4-14-16Z" fill="#fffdf4"/>
+      <path d="M135 142q-27-6-28 11c11 6 18 2 24-3m39-8q23-8 26 6-8 13-25 3" fill="var(--ink-art)"/>
+      <path d="M130 158c-1-12 6-21 22-21 14 0 23 7 23 19s-11 23-23 23-22-10-22-21Z" fill="#f8dfbb"/>
+      <path d="M127 143c-3-6 2-12 9-12 1-8 10-10 16-6 7-6 16-2 17 4 9 0 12 10 6 15-4 3-10 2-13 0-4 5-14 5-18 1-5 4-13 3-17-2Z" fill="#fffdf4"/>
+      <path d="M141 156v2m22-2v2" stroke-width="4.5"/>
+      <path d="M148 163q4 6 8 0m-4 3v3" stroke-width="2.2"/>
+    </g>
+  </g>
+</svg>
+</button>
+      </div>
+      <dialog class="art-view" aria-label="A robot arm reaching towards a toy sheep">
+        <button type="button" aria-label="Close illustration" autofocus>
+          <svg viewBox="0 0 240 240" aria-hidden="true"><use href="#sheep-art"/></svg>
+          <span aria-hidden="true">×</span>
+        </button>
+      </dialog>
+      <nav aria-label="Main"><a href="index.html">About</a><a href="projects.html" aria-current="page">Projects</a><a href="blog.html">Blog</a><a href="paper-notes.html">Paper notes</a><a href="learning-log.html">Learning log</a></nav>
+    </div></header>
+  <div class="wrap layout">
+    <aside aria-label="Profile">
+    <a class="portrait-link" href="index.html" aria-label="Yanchao Jiang home">
+      <img class="portrait" src="assets/avatar.webp" alt="Yanchao Jiang in the mountains">
+    </a>
+    <div class="identity">
+      <div class="person">Yanchao Jiang</div>
+      <div class="role">Student · Embodied AI</div>
+      <div class="contacts">
+        <a href="mailto:superpasta@proton.me"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="2" y="4.5" width="20" height="15" rx="2.7"/><path d="m3 6 9 7 9-7"/></svg><span>superpasta@proton.me</span></a>
+        <a href="https://github.com/SuperPasta-CN/"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M9 21v-3c0-1 .2-1.6.7-2.1C6.6 15.5 3.6 14.6 3.6 9.6c0-1.4.5-2.6 1.4-3.5-.3-.9-.3-2.1.1-3.7C6.9 2.4 8.5 3.4 9.3 4a11.7 11.7 0 0 1 5.4 0c1.1-.8 2.7-1.7 4.2-1.6.5 1.6.4 2.7.1 3.7.9.9 1.4 2.1 1.4 3.5 0 5-3 5.9-6.1 6.3.5.5.7 1.2.7 2.1v3M2.4 16.5c3.1 0 1.5 3.3 6.5 2.5"/></svg><span>SuperPasta-CN</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <div class="interests">
+      <h2>Interests</h2>
+      <ul><li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m10 6-4 4m12-1-4-3M6 14l4 4m4 0 4-4M7 12h10"/><circle cx="12" cy="4" r="2.6"/><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="20" r="2.6"/><circle cx="20" cy="12" r="2.6"/></svg>Robot learning</li><li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Control</li><li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M2 12q4-7 10-7t10 7q-4 7-10 7T2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Computer vision</li></ul>
+    </div>
+  </aside>
+    <main id="main"><article class="post">
+    <a class="back" href="projects.html"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Projects</a>
+    <h1>Multi-robot formation control</h1>
+    <time datetime="2026-12-14">Dec 14, 2026</time>
+    <p>How do you get four robots to move as a square when they start out facing different directions? I worked on this problem with a team of Mecanum-wheel robots, using ROS 2 and motion capture to track their positions and headings.</p>
+<h2>Turn first, then cruise</h2>
+<p>The robots can move sideways, but they tracked a forward command more reliably than a diagonal one. In v3, I separated the command that moves the whole team from the corrections that hold the shape together.</p>
+<p>For the first three seconds, the <strong>shared cruise command stays at zero</strong>. Each robot turns toward the direction of travel and can already move to correct its position relative to its neighbors. When the timer expires, all four receive the same forward velocity in the room’s coordinate frame. Heading and spacing corrections continue throughout the run.</p>
+<figure class="sequence">
+    <div class="steps" role="group" aria-label="View four moments from a motion capture recording" hidden><button type="button" data-frame="0" aria-pressed="true">Start</button><button type="button" data-frame="5" aria-pressed="false">Turn</button><button type="button" data-frame="15" aria-pressed="false">Drive</button><button type="button" data-frame="54" aria-pressed="false">Square</button><button type="button" data-frame="123" aria-pressed="false">Cruise</button></div>
+    <div aria-live="polite"><div id="frame-0" class="still"><svg class="overhead" viewBox="0 0 640 318" role="img" aria-label="The robots start at different angles. White arrows show their headings.">
+    <defs>
+      <pattern id="floor-0" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="#c5e3da" stroke-width="1.6"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="318" fill="#eff9f5"/>
+    <rect width="640" height="318" fill="url(#floor-0)"/>
+    <g fill="#235a50" font-size="20" font-weight="550">
+      <text x="26" y="39">0.00 s</text>
+      <text x="538" y="39" text-anchor="end">Cruise paused</text>
+      <path d="M553 32h57m-12-10 12 10-12 10" stroke="#739d90" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 280v12m0-6h128m0-6v12" stroke="#235a50" stroke-width="3"/>
+      <text x="167" y="293">0.8 m</text>
+    </g>
+
+    <polygon points="80,180 203,87 236,184 149,248" stroke-width="2.5" stroke-dasharray="7 6" stroke="#177668" fill="#8cdbbf" fill-opacity=".32"/>
+    <g transform="translate(80,180) rotate(44)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(203,87) rotate(-155)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(236,184) rotate(33)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(149,248) rotate(20)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g>
+  </svg><p>The robots start at different angles. White arrows show their headings.</p></div><div id="frame-5" class="still"><svg class="overhead" viewBox="0 0 640 318" role="img" aria-label="The upper-right robot turns while the lower-left robot moves into position. Cruise is still paused.">
+    <defs>
+      <pattern id="floor-5" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="#c5e3da" stroke-width="1.6"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="318" fill="#eff9f5"/>
+    <rect width="640" height="318" fill="url(#floor-5)"/>
+    <g fill="#235a50" font-size="20" font-weight="550">
+      <text x="26" y="39">1.01 s</text>
+      <text x="538" y="39" text-anchor="end">Cruise paused</text>
+      <path d="M553 32h57m-12-10 12 10-12 10" stroke="#739d90" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 280v12m0-6h128m0-6v12" stroke="#235a50" stroke-width="3"/>
+      <text x="167" y="293">0.8 m</text>
+    </g>
+    <polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="80,180 82,173 84,166"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="203,87 216,97 225,110"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="236,184 239,190 240,190"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="149,248 134,243 112,239"/>
+    <polygon points="84,166 225,110 240,190 112,239" stroke-width="2.5" stroke-dasharray="7 6" stroke="#177668" fill="#8cdbbf" fill-opacity=".32"/>
+    <g transform="translate(84,166) rotate(8)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(225,110) rotate(-98)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(240,190) rotate(22)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(112,239) rotate(7)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g>
+  </svg><p>The upper-right robot turns while the lower-left robot moves into position. Cruise is still paused.</p></div><div id="frame-15" class="still"><svg class="overhead" viewBox="0 0 640 318" role="img" aria-label="The shared cruise command has just switched on. The lower-right robot is still angled to the right and down.">
+    <defs>
+      <pattern id="floor-15" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="#c5e3da" stroke-width="1.6"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="318" fill="#eff9f5"/>
+    <rect width="640" height="318" fill="url(#floor-15)"/>
+    <g fill="#235a50" font-size="20" font-weight="550">
+      <text x="26" y="39">3.04 s</text>
+      <text x="538" y="39" text-anchor="end">Cruising</text>
+      <path d="M553 32h57m-12-10 12 10-12 10" stroke="#c6732c" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 280v12m0-6h128m0-6v12" stroke="#235a50" stroke-width="3"/>
+      <text x="167" y="293">0.8 m</text>
+    </g>
+    <polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="80,180 82,173 89,167 98,165 98,154 96,139"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="203,87 216,97 225,109 231,110 234,112 232,108"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="236,184 239,190 240,190 240,190 240,191 240,191"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="149,248 134,243 107,238 102,242 102,241 102,239"/>
+    <polygon points="96,139 232,108 240,191 102,239" stroke-width="2.5" stroke-dasharray="7 6" stroke="#177668" fill="#8cdbbf" fill-opacity=".32"/>
+    <g transform="translate(96,139) rotate(10)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(232,108) rotate(-6)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(240,191) rotate(23)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(102,239) rotate(-3)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g>
+  </svg><p>The shared cruise command has just switched on. The lower-right robot is still angled to the right and down.</p></div><div id="frame-54" class="still"><svg class="overhead" viewBox="0 0 640 318" role="img" aria-label="The robots have formed a rough square. The green trails show where each robot has been.">
+    <defs>
+      <pattern id="floor-54" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="#c5e3da" stroke-width="1.6"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="318" fill="#eff9f5"/>
+    <rect width="640" height="318" fill="url(#floor-54)"/>
+    <g fill="#235a50" font-size="20" font-weight="550">
+      <text x="26" y="39">10.94 s</text>
+      <text x="538" y="39" text-anchor="end">Cruising</text>
+      <path d="M553 32h57m-12-10 12 10-12 10" stroke="#c6732c" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 280v12m0-6h128m0-6v12" stroke="#235a50" stroke-width="3"/>
+      <text x="167" y="293">0.8 m</text>
+    </g>
+    <polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="80,180 82,173 89,167 98,165 98,154 96,139 106,129 117,114 125,103 126,103 129,104 129,104 129,104 143,105 159,99 171,97 181,96 194,96 205,96"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="203,87 216,97 225,109 231,110 234,112 232,108 244,102 248,97 252,91 258,87 264,86 273,89 274,90 276,91 289,95 298,99 309,100 316,100 325,100"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="236,184 239,190 240,190 240,190 240,191 240,191 240,190 240,190 240,191 260,202 271,212 274,218 275,220 277,225 290,227 302,227 312,227 319,227 327,227"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="149,248 134,243 107,238 102,242 102,241 102,239 116,231 121,224 124,218 134,215 143,217 146,219 148,221 147,224 156,225 168,226 179,226 192,227 206,227"/>
+    <polygon points="205,96 325,100 327,227 206,227" stroke-width="2.5" stroke-dasharray="7 6" stroke="#177668" fill="#8cdbbf" fill-opacity=".32"/>
+    <g transform="translate(205,96) rotate(1)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(325,100) rotate(-3)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(327,227) rotate(5)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(206,227) rotate(6)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g>
+  </svg><p>The robots have formed a rough square. The green trails show where each robot has been.</p></div><div id="frame-123" class="still"><svg class="overhead" viewBox="0 0 640 318" role="img" aria-label="The group has moved to the right while keeping its square shape.">
+    <defs>
+      <pattern id="floor-123" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="#c5e3da" stroke-width="1.6"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="318" fill="#eff9f5"/>
+    <rect width="640" height="318" fill="url(#floor-123)"/>
+    <g fill="#235a50" font-size="20" font-weight="550">
+      <text x="26" y="39">24.90 s</text>
+      <text x="538" y="39" text-anchor="end">Cruising</text>
+      <path d="M553 32h57m-12-10 12 10-12 10" stroke="#c6732c" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 280v12m0-6h128m0-6v12" stroke="#235a50" stroke-width="3"/>
+      <text x="167" y="293">0.8 m</text>
+    </g>
+    <polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="80,180 82,173 89,167 98,165 98,154 96,139 106,129 117,114 125,103 126,103 129,104 129,104 129,104 143,105 159,99 171,97 181,96 194,96 205,96 213,97 222,98 233,98 241,98 248,99 256,99 266,99 275,99 284,98 293,98 303,98 314,98 324,99 336,98 346,99 358,99 367,98 375,99 385,98 393,98 400,98 408,97 418,97"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="203,87 216,97 225,109 231,110 234,112 232,108 244,102 248,97 252,91 258,87 264,86 273,89 274,90 276,91 289,95 298,99 309,100 316,100 325,100 334,98 344,100 354,99 367,98 377,97 388,98 398,98 408,98 416,99 426,99 433,99 439,99 449,98 460,98 473,98 484,97 495,98 501,99 507,98 514,99 525,98 538,97 550,97"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="236,184 239,190 240,190 240,190 240,191 240,191 240,190 240,190 240,191 260,202 271,212 274,218 275,220 277,225 290,227 302,227 312,227 319,227 327,227 336,227 346,227 354,226 367,226 378,226 389,226 398,226 404,226 411,226 420,227 433,226 446,226 457,226 466,226 472,227 480,226 488,227 497,226 508,226 519,226 530,225 541,225 551,225"/><polyline fill="none" stroke="#5da995" stroke-width="4" stroke-linejoin="round" points="149,248 134,243 107,238 102,242 102,241 102,239 116,231 121,224 124,218 134,215 143,217 146,219 148,221 147,224 156,225 168,226 179,226 192,227 206,227 215,227 222,227 231,227 236,227 245,227 254,228 265,227 276,226 288,226 297,226 310,226 318,227 324,226 334,226 341,226 349,226 361,226 373,226 384,226 396,225 404,225 411,226 417,225"/>
+    <polygon points="418,97 550,97 551,225 417,225" stroke-width="2.5" stroke-dasharray="7 6" stroke="#177668" fill="#8cdbbf" fill-opacity=".32"/>
+    <g transform="translate(418,97) rotate(2)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(550,97) rotate(7)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(551,225) rotate(-5)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g><g transform="translate(417,225) rotate(-1)">
+      <rect x="-21" y="-14" width="42" height="28" rx="7" fill="#157d70" stroke="#f9fffc" stroke-width="2"/>
+      <path d="M-16-13h8m16 0h8m-32 26h8m16 0h8" stroke="#113d39" stroke-linecap="round" stroke-width="6"/>
+      <path d="M-7-8 11 0-7 8Z" fill="#fffbed"/>
+    </g>
+  </svg><p>The group has moved to the right while keeping its square shape.</p></div></div>
+  </figure>
+<p>The key is that the shared velocity cancels out when the controller takes the difference between two robots’ velocity commands. Each robot can keep correcting its position in the square as the group moves forward.</p>
+<h2>Why the speed oscillated</h2>
+<p>In a separate two-robot test, I asked the pair to cruise slowly. Small motor commands often failed to overcome friction. The proportional-integral (PI) speed controller accumulated error until the wheels moved, then had to correct the overshoot. The cycle repeated.</p>
+<p>I first suspected that rounding small commands up to a minimum was causing the oscillation. A smoother mapping still produced frequent reversals. The harder problem was that the wheels could barely sustain such a low speed under continuous drive.</p>
+<h2>A shorter pulse for the faster robot</h2>
+<p>I used <strong>pulse-width modulation (PWM)</strong> to alternate short bursts of drive with pauses. During each burst the wheel commands keep their ratios, preserving the intended direction. The fraction of time the motors spend on sets the average speed.</p>
+<figure>
+  <svg class="timing" viewBox="0 0 640 210" role="img" aria-label="At the same target speed, the faster robot receives a shorter pulse during each cycle.">
+    <rect width="640" height="210" fill="#eff9f5"/>
+    <g stroke="#9fcabd" stroke-width="1.5" stroke-dasharray="4 4"><path d="M181 38v148M288 38v148M395 38v148M502 38v148M609 38v148"/></g>
+    <g font-size="21">
+      <text x="24" y="35" fill="#3d645b">Drive pulses</text>
+      <text x="609" y="35" text-anchor="end" fill="#3d645b">Time →</text>
+      <text x="24" y="89" fill="#234c44" font-weight="550">Slower robot</text>
+    <path d="M181 99v-32h60v32h47v-32h60v32h47v-32h60v32h47v-32h60v32h47" fill="#147768" fill-opacity=".15" stroke="#147768" stroke-width="4" stroke-linejoin="round"/>
+      <text x="24" y="163" fill="#234c44" font-weight="550">Faster robot</text>
+    <path d="M181 173v-32h39v32h68v-32h39v32h68v-32h39v32h68v-32h39v32h68" fill="#b76126" fill-opacity=".15" stroke="#b76126" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+  </svg>
+  <figcaption>Illustration · Both robots have the same target speed. Raised segments show when the motors are on.</figcaption>
+</figure>
+<p>The same burst drove one robot faster than the other. I measured each robot’s speed under a steady drive command and used that calibration to shorten the faster robot’s pulses.</p>
+<p>I compared the final ten seconds of two runs, one with a shared calibration and one with individual calibrations. With individual calibration, the robots’ speeds fluctuated less and their relative positions stayed closer to the target. I’d repeat the test with other pairs before generalizing that result.</p>
+
+  </article></main>
+  </div>
+  <footer class="wrap"><span>© 2026 Yanchao Jiang</span><a href="#top">Back to top <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+</body>
+</html>

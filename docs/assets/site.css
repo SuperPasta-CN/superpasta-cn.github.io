@@ -122,7 +122,9 @@ footer a {font-size:14px}
 .post p,.post ol {margin:18px 0}
 .post ol {padding-left:25px}
 .post h2 {margin:36px 0 14px}
-.post img,.plot svg {border-radius:10px;width:100%}
+.post img,.post figure svg {border-radius:10px;width:100%}
+.post .overhead {font-variant-numeric:tabular-nums}
+.post .still[hidden] {display:none}
 .post table {border-collapse:collapse;width:100%;font-size:16px}
 .post td,.post th {border-bottom:1px solid var(--line);padding:8px 12px}
 .post th {background:var(--wash);text-align:left;color:var(--heading)}
@@ -225,6 +227,8 @@ footer a {font-size:14px}
   .thumbnail:hover img,.thumbnail:hover svg {transform:scale(1.035)}
 }
 @media print {
+  .post .still[hidden] {display:block}
+  .post .still {break-inside:avoid;margin-block:12px}
   nav,.skip,footer,.steps,.post .back {display:none!important}
   .wrap {width:100%}
   .layout {margin:0;display:block}

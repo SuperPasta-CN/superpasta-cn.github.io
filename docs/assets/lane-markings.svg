@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Solid and dashed markings on a road through the hills</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#97dacb"/><stop offset=".45" stop-color="#fff4d4"/>
+    </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#698780"/><stop offset="1" stop-color="#1f423f"/>
+    </linearGradient>
+    <path id="fir" d="M-5 0v-21h-22l16-27h-10l15-26h-8L0-105l14 31H6l15 26H11l16 27H5V0z"/>
+    <g id="post">
+      <rect width="9" height="35" rx="2" fill="#fff9e0"/>
+      <path stroke="#304f4a" stroke-width="10" d="M0 10h9"/>
+      <circle cx="4.5" cy="10" r="2.5" fill="#ffd281"/>
+    </g>
+  </defs>
+  <path d="M0 0h640v360H0z" fill="url(#sky)"/>
+  <circle cx="431" cy="81" r="55" fill="#ffe4a2" opacity=".4"/>
+  <circle cx="431" cy="81" r="41" fill="#ffd080"/>
+  <path d="M123 67q15-13 38-10 32-50 65-11 35-2 43 21M491 49q13-14 26-10 14-24 35-7 21-1 31 17" fill="#f9f9e7" opacity=".77"/>
+  <path d="M0 77l101 29 46-20 46 20 63-10 62 37 69-42 48 18 87-43 118 21v99H0z" fill="#91cabb"/>
+  <path d="M0 86q126-27 248 39l99 20 150-28q99-13 143-49v123H0z" fill="#5ea897"/>
+  <path d="M0 99q92 49 195 36l150 11 123-9q68-21 172-20v87H0z" fill="#338276"/>
+  <g fill="#216558">
+    <use href="#fir" transform="translate(50 176) scale(1.2)"/>
+    <use href="#fir" transform="translate(95 176) scale(.77)"/>
+    <use href="#fir" transform="translate(127 165) scale(.45)"/>
+    <use href="#fir" transform="translate(573 164) scale(.93)"/>
+    <use href="#fir" transform="translate(613 179) scale(1.55)"/>
+    <use href="#fir" transform="translate(530 161) scale(.52)"/>
+    <use href="#fir" transform="translate(503 158) scale(.34)"/>
+  </g>
+  <path d="M0 169l319-23 321 21v193H0z" fill="#94cda9"/>
+  <path d="M0 196l289-45-289 72M640 205l-292-54 292 77" fill="#5ca591"/>
+  <g>
+    <use href="#post" transform="translate(32 188) scale(1.55)"/>
+    <use href="#post" transform="translate(150 170) scale(.9)"/>
+    <use href="#post" transform="translate(227 159) scale(.47)"/>
+    <use href="#post" transform="translate(594 188) scale(1.55)"/>
+    <use href="#post" transform="translate(482 170) scale(.9)"/>
+    <use href="#post" transform="translate(409 159) scale(.47)"/>
+  </g>
+  <path d="M300 146h40l410 214h-860z" fill="#f1e8c6"/>
+  <path d="M302 146h36l387 214h-810z" fill="url(#road)"/>
+  <path d="M307 146h3L40 360H4z" fill="#ffbf62"/>
+  <path d="M330 146h3l303 214h-36z" fill="#fffceb"/>
+  <path d="M319 147h2l.4 5h-2.8zm-.7 9h3.4l.6 8h-4.6zm-1 15h5.4l1 13h-7.4zm-1.8 24h9l1.8 22h-12.6zm-3.2 42h15.4l3 40h-21.4zm-5.8 78h27l3.5 45h-34z" fill="#fffef2"/>
+</svg>

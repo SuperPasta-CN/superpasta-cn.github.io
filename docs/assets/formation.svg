@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <title>Four wheeled robots traveling together</title>
+  <defs>
+    <linearGradient id="floor" x2=".3" y2="1">
+      <stop stop-color="#f0faf6"/><stop offset="1" stop-color="#c8ebdf"/>
+    </linearGradient>
+    <pattern id="tiles" width="128" height="68" patternUnits="userSpaceOnUse">
+      <path d="M0 0 128 68M0 68 128 0" stroke="#aed9cd" fill="none" stroke-width="1.6"/>
+    </pattern>
+    <g id="wheel" stroke-linecap="round">
+      <path d="M-11 6 11-6" stroke="#103e3b" stroke-width="17"/>
+      <path d="M-12 1l5 9m2-13 5 9m2-13 5 9m2-13 5 9" stroke="#54857c" stroke-width="3"/>
+    </g>
+    <g id="rover" stroke-linejoin="round">
+      <ellipse rx="67" ry="31" cy="14" fill="#346f68" opacity=".15"/>
+      <use href="#wheel" x="-49" y="2"/><use href="#wheel" x="1" y="-25"/>
+      <path d="M-59-14v17l55 29L58 0v-18" fill="#12645c" stroke="#12443f" stroke-width="3"/>
+      <path d="M-59-14 3-47 58-18-4 15Z" fill="#fffef5" stroke="#154f47" stroke-width="3"/>
+      <path d="M-4 15V32" stroke="#103e3b" stroke-width="3"/>
+      <path d="M-45-14 3-39 44-18-4 7Z" fill="#52bea4"/>
+      <path d="M10-35 32-23 14-19Z" fill="#fff"/>
+      <use href="#wheel" x="-2" y="28"/><use href="#wheel" x="48" y="1"/>
+      <ellipse cx="-6" cy="-17" rx="21" ry="11" fill="#163f3c"/>
+      <path d="M-27-16v-11h42v11" fill="#163f3c"/>
+      <ellipse cx="-6" cy="-27" rx="21" ry="11" fill="#206d62" stroke="#133f3c" stroke-width="2.5"/>
+      <ellipse cx="-6" cy="-28" rx="10" ry="5" fill="#fac571"/>
+      <path d="M-44 2l12 6" stroke-linecap="round" stroke-width="5" stroke="#f7b453"/>
+    </g>
+    <path id="direction" d="M0 0l58-31m-25-3 25 3-10 21" fill="none" stroke="#dd883e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  </defs>
+  <path fill="url(#floor)" d="M0 0h640v360H0z"/>
+  <path fill="url(#tiles)" d="M0 0h640v360H0z"/>
+  <path d="m-12 263 143-76m15 262 173-92 75-40M106 387l201-107" fill="none" stroke="#7bc6b4" stroke-width="8" opacity=".6"/>
+  <path fill="#8cdbbf" fill-opacity=".42" stroke="#248976" stroke-width="5" stroke-dasharray="12 10" d="m125 188 179-95 179 95-179 95z"/>
+  <use href="#direction" x="380" y="53"/><use href="#direction" x="559" y="148"/>
+  <use href="#rover" x="304" y="84"/><use href="#rover" x="125" y="179"/>
+  <use href="#rover" x="483" y="179"/><use href="#rover" x="304" y="274"/>
+</svg>
