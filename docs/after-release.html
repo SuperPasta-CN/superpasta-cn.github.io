@@ -1,28 +1,21 @@
 <!doctype html>
-<html lang="en" data-theme="green">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The best frame for showing the arm at work and the best frame for judging the result come at different times.">
   <title>The last few seconds of a robot demo · Yanchao Jiang</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link href="assets/site.css" rel="stylesheet">
-  <script src="assets/site.js"></script>
+  <link href="assets/site.css?v=2" rel="stylesheet">
+  <script src="assets/site.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap topbar">
-      <a class="brand" href="index.html" aria-label="Yanchao Jiang home">YJ<span>.</span></a>
-      <nav aria-label="Main"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="blog.html" aria-current="page">Blog</a><a href="paper-notes.html">Paper notes</a><a href="learning-log.html">Learning log</a></nav>
-      <div class="themes" role="group" aria-label="Accent color">
-        <button type="button" data-color="blue" aria-label="Deep Sea Blue" title="Deep Sea Blue"></button>
-        <button type="button" data-color="green" aria-label="Turquoise Green" title="Turquoise Green"></button>
-      </div>
-    </div></header>
-  <div class="wrap layout">
-    <aside aria-label="Profile">
-    <a class="portrait-link" href="index.html" aria-label="Yanchao Jiang home"><svg viewBox="0 0 240 240" fill="none" class="portrait" aria-label="A robot arm reaching towards a toy sheep" role="img" xmlns="http://www.w3.org/2000/svg">
+      <div class="brand">
+        <a href="index.html" aria-label="Yanchao Jiang home">YJ<span>.</span></a>
+        <button class="mascot-button" type="button" aria-haspopup="dialog" aria-label="Enlarge the robot arm and sheep illustration" title="View illustration"><svg viewBox="0 0 240 240" fill="none" class="mascot" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <clipPath id="round"><circle cx="120" cy="120" r="119"/></clipPath>
     <linearGradient id="sky" x2="0.2" y2="1">
@@ -32,7 +25,7 @@
       <circle cx="1.5" cy="1.5" r="1.1" fill="var(--accent)" opacity=".2"/>
     </pattern>
   </defs>
-  <g clip-path="url(#round)">
+  <g id="sheep-art" clip-path="url(#round)">
     <rect width="240" height="240" fill="url(#sky)"/>
     <path d="M0 100 180 0H0ZM240 95l-90 90h90Z" fill="url(#dots)"/>
     <g stroke="var(--accent)" stroke-width="1.2" opacity=".52" stroke-linecap="round">
@@ -86,7 +79,21 @@
     </g>
   </g>
 </svg>
-</a>
+</button>
+      </div>
+      <dialog class="art-view" aria-label="A robot arm reaching towards a toy sheep">
+        <button type="button" aria-label="Close illustration" autofocus>
+          <svg viewBox="0 0 240 240" aria-hidden="true"><use href="#sheep-art"/></svg>
+          <span aria-hidden="true">×</span>
+        </button>
+      </dialog>
+      <nav aria-label="Main"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="blog.html" aria-current="page">Blog</a><a href="paper-notes.html">Paper notes</a><a href="learning-log.html">Learning log</a></nav>
+    </div></header>
+  <div class="wrap layout">
+    <aside aria-label="Profile">
+    <a class="portrait-link" href="index.html" aria-label="Yanchao Jiang home">
+      <img class="portrait" src="assets/avatar.webp" alt="Yanchao Jiang in the mountains">
+    </a>
     <div class="identity">
       <div class="person">Yanchao Jiang</div>
       <div class="role">Student · Embodied AI</div>
