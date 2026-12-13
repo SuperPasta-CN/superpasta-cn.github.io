@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="green">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Comparing the leader’s command with the follower’s measured joint positions at different frame offsets.">
+  <title>A three-frame offset in my demonstrations · Yanchao Jiang</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link href="assets/site.css" rel="stylesheet">
+  <script src="assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html" aria-label="Yanchao Jiang home">YJ<span>.</span></a>
+      <nav aria-label="Main"><a href="index.html">About</a><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="paper-notes.html">Paper notes</a><a href="learning-log.html" aria-current="page">Learning log</a></nav>
+      <div class="themes" role="group" aria-label="Accent color">
+        <button type="button" data-color="blue" aria-label="Deep Sea Blue" title="Deep Sea Blue"></button>
+        <button type="button" data-color="green" aria-label="Turquoise Green" title="Turquoise Green"></button>
+      </div>
+    </div></header>
+  <div class="wrap layout">
+    <aside aria-label="Profile">
+    <a class="portrait-link" href="index.html" aria-label="Yanchao Jiang home"><svg viewBox="0 0 240 240" fill="none" class="portrait" aria-label="A robot arm reaching towards a toy sheep" role="img" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="round"><circle cx="120" cy="120" r="119"/></clipPath>
+    <linearGradient id="sky" x2="0.2" y2="1">
+      <stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--wash)"/>
+    </linearGradient>
+    <pattern id="dots" x="1" y="2" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="var(--accent)" opacity=".2"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="240" height="240" fill="url(#sky)"/>
+    <path d="M0 100 180 0H0ZM240 95l-90 90h90Z" fill="url(#dots)"/>
+    <g stroke="var(--accent)" stroke-width="1.2" opacity=".52" stroke-linecap="round">
+      <path d="M12 162C-15 86 120-1 202 50c57 35 14 118-70 138" stroke-dasharray="4 5"/>
+      <path d="M49 59v12m-6-6h12m151 48v10m-5-5h10M131 19v9m-4.5-4.5h9"/>
+    </g>
+    <circle cx="55" cy="52" r="3.3" fill="var(--accent)"/>
+    <path fill="#ffbf64" d="M191 54q1.5 11 11 12-10 1-11 12-2-11-11-12 10-1 11-12ZM32 125q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8Z"/>
+    <path d="M0 193h240v47H0" fill="var(--sky)"/>
+    <path d="M0 193h240" stroke="var(--accent)" stroke-width="1.7"/>
+    <ellipse cx="122" cy="201" rx="99" ry="7" fill="var(--accent)" opacity=".16"/>
+    <g stroke="var(--ink-art)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Base and shoulder -->
+      <path d="M46 182v-18c0-8 9-14 21-14s21 6 21 14v18" fill="var(--accent)"/>
+      <path d="M60 174 44 105q-3-13 11-17c11-4 18 3 20 10l8 72Z" fill="#fffdf4"/>
+      <path d="M67 111l11 52m-21-42 5 29" stroke="var(--mid)" stroke-width="4"/>
+      <path d="M49 179v-12c0-21 35-23 35 0v12Z" fill="#fffdf4"/>
+      <circle cx="66.5" cy="166" r="8" fill="var(--accent)"/>
+      <path d="M45 178h43l10 13v7H34v-7Z" fill="#fffdf4"/>
+      <path d="M35 191h62v7H35z" fill="var(--accent)"/>
+      <path d="M49 184h10" stroke="var(--accent)" stroke-width="3"/>
+      <path d="M44 145c-9-34-25-47 6-67 19-13 51-50 78-32" fill="none"/>
+      <!-- Elbow and upper links -->
+      <path d="M46 91l52-48c13-12 36 4 24 20l-54 50Z" fill="#fffdf4"/>
+      <path d="m73 100 42-40-9-4-42 38" fill="var(--mid)" stroke="none"/>
+      <path d="M72 80 94 60" stroke-width="3.6" stroke="var(--accent)"/>
+      <circle cx="57" cy="102" r="17" fill="var(--accent)"/>
+      <circle cx="57" cy="102" r="9" fill="#fffdf4"/>
+      <circle cx="57" cy="102" r="3.2" stroke="none" fill="var(--ink-art)"/>
+      <path d="M115 40c13-2 34 11 42 27l-8 15-46-16Z" fill="var(--accent)"/>
+      <path d="m118 43 42 24-11 17-40-21Z" fill="#fffdf4"/>
+      <circle cx="110" cy="55" r="15.5" fill="var(--accent)"/>
+      <circle cx="110" cy="55" r="8" fill="#fffdf4"/>
+      <circle cx="110" cy="55" r="2.9" fill="var(--ink-art)" stroke="none"/>
+      <path d="m135 61 9 5" stroke-width="3.3" stroke="var(--mid)"/>
+      <!-- Wrist and fingers -->
+      <circle cx="157" cy="78" r="11.5" fill="#fffdf4"/>
+      <circle cx="157" cy="78" r="4.8" fill="var(--accent)"/>
+      <path d="M151 88v8h12v-8" fill="var(--ink-art)"/>
+      <path d="m149 99-13 12 4 13 5-2-1-9 11-9m10-5 13 12-4 13-5-2 1-9-11-9" fill="#fffdf4"/>
+      <rect x="143" y="93" width="28" height="12" rx="3.3" fill="var(--accent)"/>
+      <path d="M154 99h6" stroke="#fffdf4" stroke-width="2"/>
+      <!-- A lamb at the end of the reach -->
+      <path d="M130 184h13v14h-13zm38 0h13v14h-13Z" fill="var(--ink-art)"/>
+      <path d="M124 173c-12-4-10-16-3-21-4-10 4-20 15-19 3-10 18-11 23-3 9-8 22-4 24 6 10-1 17 7 14 17 11 6 9 19 0 22 3 10-5 17-16 14-5 7-19 6-23 0-8 8-18 5-20 0-9 3-18-4-14-16Z" fill="#fffdf4"/>
+      <path d="M135 142q-27-6-28 11c11 6 18 2 24-3m39-8q23-8 26 6-8 13-25 3" fill="var(--ink-art)"/>
+      <path d="M130 158c-1-12 6-21 22-21 14 0 23 7 23 19s-11 23-23 23-22-10-22-21Z" fill="#f8dfbb"/>
+      <path d="M127 143c-3-6 2-12 9-12 1-8 10-10 16-6 7-6 16-2 17 4 9 0 12 10 6 15-4 3-10 2-13 0-4 5-14 5-18 1-5 4-13 3-17-2Z" fill="#fffdf4"/>
+      <path d="M141 156v2m22-2v2" stroke-width="4.5"/>
+      <path d="M148 163q4 6 8 0m-4 3v3" stroke-width="2.2"/>
+    </g>
+  </g>
+</svg>
+</a>
+    <div class="identity">
+      <div class="person">Yanchao Jiang</div>
+      <div class="role">Student · Embodied AI</div>
+      <div class="contacts">
+        <a href="mailto:superpasta@proton.me"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="2" y="4.5" width="20" height="15" rx="2.7"/><path d="m3 6 9 7 9-7"/></svg><span>superpasta@proton.me</span></a>
+        <a href="https://github.com/SuperPasta-CN/"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M9 21v-3c0-1 .2-1.6.7-2.1C6.6 15.5 3.6 14.6 3.6 9.6c0-1.4.5-2.6 1.4-3.5-.3-.9-.3-2.1.1-3.7C6.9 2.4 8.5 3.4 9.3 4a11.7 11.7 0 0 1 5.4 0c1.1-.8 2.7-1.7 4.2-1.6.5 1.6.4 2.7.1 3.7.9.9 1.4 2.1 1.4 3.5 0 5-3 5.9-6.1 6.3.5.5.7 1.2.7 2.1v3M2.4 16.5c3.1 0 1.5 3.3 6.5 2.5"/></svg><span>SuperPasta-CN</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <div class="interests">
+      <h2>Interests</h2>
+      <ul><li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m10 6-4 4m12-1-4-3M6 14l4 4m4 0 4-4M7 12h10"/><circle cx="12" cy="4" r="2.6"/><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="20" r="2.6"/><circle cx="20" cy="12" r="2.6"/></svg>Robot learning</li><li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m7 17-2-6m5 6-2-7m1-3 5-3 5 4m-1 5-2-3 3-2 3 2-1 3M3 21h11l-2-4H5Z"/><circle cx="6.2" cy="8.3" r="2.8"/></svg>Manipulation</li><li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M2 12q4-7 10-7t10 7q-4 7-10 7T2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Computer vision</li></ul>
+    </div>
+  </aside>
+    <main id="main"><article class="post">
+    <a class="back" href="learning-log.html"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M20 12H4m6-6-6 6 6 6"/></svg>Learning log</a>
+    <h1>A three-frame offset in my demonstrations</h1>
+    <time datetime="2026-12-11">Dec 11, 2026</time>
+    <p>When I compared the leader’s target angles with the follower’s measured angles in the same frame, the two traces didn’t line up. I tried shifting the observations forward by a few frames.</p>
+<h2>The check</h2>
+<p>For each of 50 demonstrations, I skipped the first 20 frames and the last 10. I averaged the absolute difference over five joints, then gave each demonstration equal weight.</p>
+<table>
+<thead>
+<tr>
+<th>Observation offset</th>
+<th align="right">Mean absolute difference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Same frame</td>
+<td align="right">2.356°</td>
+</tr>
+<tr>
+<td>2 frames later</td>
+<td align="right">1.254°</td>
+</tr>
+<tr>
+<td>3 frames later</td>
+<td align="right">0.936°</td>
+</tr>
+<tr>
+<td>4 frames later</td>
+<td align="right">1.063°</td>
+</tr>
+<tr>
+<td>6 frames later</td>
+<td align="right">1.920°</td>
+</tr>
+</tbody></table>
+<p>Of the offsets I tried, three frames gave the smallest difference. The table describes how the stored samples line up. It can’t tell me how much time the motor, camera or recording software took individually.</p>
+<h2>Next check</h2>
+<p>I want to repeat this comparison on short windows around the grasp. Long pauses can make several offsets look equally good, while a quick change in direction should make the differences easier to see.</p>
+
+  </article></main>
+  </div>
+  <footer class="wrap"><span>© 2026 Yanchao Jiang</span><a href="#top">Back to top <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+</body>
+</html>

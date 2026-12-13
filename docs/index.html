@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="green">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yanchao Jiang — student exploring robot learning, embodied AI and manipulation. Projects, blog posts, paper notes and a learning log.">
+  <title>Yanchao Jiang</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link href="assets/site.css" rel="stylesheet">
+  <script src="assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html" aria-label="Yanchao Jiang home">YJ<span>.</span></a>
+      <nav aria-label="Main"><a href="index.html" aria-current="page">About</a><a href="projects.html">Projects</a><a href="blog.html">Blog</a><a href="paper-notes.html">Paper notes</a><a href="learning-log.html">Learning log</a></nav>
+      <div class="themes" role="group" aria-label="Accent color">
+        <button type="button" data-color="blue" aria-label="Deep Sea Blue" title="Deep Sea Blue"></button>
+        <button type="button" data-color="green" aria-label="Turquoise Green" title="Turquoise Green"></button>
+      </div>
+    </div></header>
+  <div class="wrap layout">
+    <aside aria-label="Profile">
+    <a class="portrait-link" href="index.html" aria-label="Yanchao Jiang home"><svg viewBox="0 0 240 240" fill="none" class="portrait" aria-label="A robot arm reaching towards a toy sheep" role="img" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="round"><circle cx="120" cy="120" r="119"/></clipPath>
+    <linearGradient id="sky" x2="0.2" y2="1">
+      <stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--wash)"/>
+    </linearGradient>
+    <pattern id="dots" x="1" y="2" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="var(--accent)" opacity=".2"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="240" height="240" fill="url(#sky)"/>
+    <path d="M0 100 180 0H0ZM240 95l-90 90h90Z" fill="url(#dots)"/>
+    <g stroke="var(--accent)" stroke-width="1.2" opacity=".52" stroke-linecap="round">
+      <path d="M12 162C-15 86 120-1 202 50c57 35 14 118-70 138" stroke-dasharray="4 5"/>
+      <path d="M49 59v12m-6-6h12m151 48v10m-5-5h10M131 19v9m-4.5-4.5h9"/>
+    </g>
+    <circle cx="55" cy="52" r="3.3" fill="var(--accent)"/>
+    <path fill="#ffbf64" d="M191 54q1.5 11 11 12-10 1-11 12-2-11-11-12 10-1 11-12ZM32 125q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8Z"/>
+    <path d="M0 193h240v47H0" fill="var(--sky)"/>
+    <path d="M0 193h240" stroke="var(--accent)" stroke-width="1.7"/>
+    <ellipse cx="122" cy="201" rx="99" ry="7" fill="var(--accent)" opacity=".16"/>
+    <g stroke="var(--ink-art)" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Base and shoulder -->
+      <path d="M46 182v-18c0-8 9-14 21-14s21 6 21 14v18" fill="var(--accent)"/>
+      <path d="M60 174 44 105q-3-13 11-17c11-4 18 3 20 10l8 72Z" fill="#fffdf4"/>
+      <path d="M67 111l11 52m-21-42 5 29" stroke="var(--mid)" stroke-width="4"/>
+      <path d="M49 179v-12c0-21 35-23 35 0v12Z" fill="#fffdf4"/>
+      <circle cx="66.5" cy="166" r="8" fill="var(--accent)"/>
+      <path d="M45 178h43l10 13v7H34v-7Z" fill="#fffdf4"/>
+      <path d="M35 191h62v7H35z" fill="var(--accent)"/>
+      <path d="M49 184h10" stroke="var(--accent)" stroke-width="3"/>
+      <path d="M44 145c-9-34-25-47 6-67 19-13 51-50 78-32" fill="none"/>
+      <!-- Elbow and upper links -->
+      <path d="M46 91l52-48c13-12 36 4 24 20l-54 50Z" fill="#fffdf4"/>
+      <path d="m73 100 42-40-9-4-42 38" fill="var(--mid)" stroke="none"/>
+      <path d="M72 80 94 60" stroke-width="3.6" stroke="var(--accent)"/>
+      <circle cx="57" cy="102" r="17" fill="var(--accent)"/>
+      <circle cx="57" cy="102" r="9" fill="#fffdf4"/>
+      <circle cx="57" cy="102" r="3.2" stroke="none" fill="var(--ink-art)"/>
+      <path d="M115 40c13-2 34 11 42 27l-8 15-46-16Z" fill="var(--accent)"/>
+      <path d="m118 43 42 24-11 17-40-21Z" fill="#fffdf4"/>
+      <circle cx="110" cy="55" r="15.5" fill="var(--accent)"/>
+      <circle cx="110" cy="55" r="8" fill="#fffdf4"/>
+      <circle cx="110" cy="55" r="2.9" fill="var(--ink-art)" stroke="none"/>
+      <path d="m135 61 9 5" stroke-width="3.3" stroke="var(--mid)"/>
+      <!-- Wrist and fingers -->
+      <circle cx="157" cy="78" r="11.5" fill="#fffdf4"/>
+      <circle cx="157" cy="78" r="4.8" fill="var(--accent)"/>
+      <path d="M151 88v8h12v-8" fill="var(--ink-art)"/>
+      <path d="m149 99-13 12 4 13 5-2-1-9 11-9m10-5 13 12-4 13-5-2 1-9-11-9" fill="#fffdf4"/>
+      <rect x="143" y="93" width="28" height="12" rx="3.3" fill="var(--accent)"/>
+      <path d="M154 99h6" stroke="#fffdf4" stroke-width="2"/>
+      <!-- A lamb at the end of the reach -->
+      <path d="M130 184h13v14h-13zm38 0h13v14h-13Z" fill="var(--ink-art)"/>
+      <path d="M124 173c-12-4-10-16-3-21-4-10 4-20 15-19 3-10 18-11 23-3 9-8 22-4 24 6 10-1 17 7 14 17 11 6 9 19 0 22 3 10-5 17-16 14-5 7-19 6-23 0-8 8-18 5-20 0-9 3-18-4-14-16Z" fill="#fffdf4"/>
+      <path d="M135 142q-27-6-28 11c11 6 18 2 24-3m39-8q23-8 26 6-8 13-25 3" fill="var(--ink-art)"/>
+      <path d="M130 158c-1-12 6-21 22-21 14 0 23 7 23 19s-11 23-23 23-22-10-22-21Z" fill="#f8dfbb"/>
+      <path d="M127 143c-3-6 2-12 9-12 1-8 10-10 16-6 7-6 16-2 17 4 9 0 12 10 6 15-4 3-10 2-13 0-4 5-14 5-18 1-5 4-13 3-17-2Z" fill="#fffdf4"/>
+      <path d="M141 156v2m22-2v2" stroke-width="4.5"/>
+      <path d="M148 163q4 6 8 0m-4 3v3" stroke-width="2.2"/>
+    </g>
+  </g>
+</svg>
+</a>
+    <div class="identity">
+      <div class="person">Yanchao Jiang</div>
+      <div class="role">Student · Embodied AI</div>
+      <div class="contacts">
+        <a href="mailto:superpasta@proton.me"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="2" y="4.5" width="20" height="15" rx="2.7"/><path d="m3 6 9 7 9-7"/></svg><span>superpasta@proton.me</span></a>
+        <a href="https://github.com/SuperPasta-CN/"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M9 21v-3c0-1 .2-1.6.7-2.1C6.6 15.5 3.6 14.6 3.6 9.6c0-1.4.5-2.6 1.4-3.5-.3-.9-.3-2.1.1-3.7C6.9 2.4 8.5 3.4 9.3 4a11.7 11.7 0 0 1 5.4 0c1.1-.8 2.7-1.7 4.2-1.6.5 1.6.4 2.7.1 3.7.9.9 1.4 2.1 1.4 3.5 0 5-3 5.9-6.1 6.3.5.5.7 1.2.7 2.1v3M2.4 16.5c3.1 0 1.5 3.3 6.5 2.5"/></svg><span>SuperPasta-CN</span><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    <div class="interests">
+      <h2>Interests</h2>
+      <ul><li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m10 6-4 4m12-1-4-3M6 14l4 4m4 0 4-4M7 12h10"/><circle cx="12" cy="4" r="2.6"/><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="20" r="2.6"/><circle cx="20" cy="12" r="2.6"/></svg>Robot learning</li><li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m7 17-2-6m5 6-2-7m1-3 5-3 5 4m-1 5-2-3 3-2 3 2-1 3M3 21h11l-2-4H5Z"/><circle cx="6.2" cy="8.3" r="2.8"/></svg>Manipulation</li><li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M2 12q4-7 10-7t10 7q-4 7-10 7T2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Computer vision</li></ul>
+    </div>
+  </aside>
+    <main id="main"><section class="bio">
+    <h1>Hi, I’m <span>Yanchao.</span></h1>
+    <p>I’m a student exploring <strong>embodied AI</strong> and <strong>robot learning</strong>. I’m just getting started in research and hope to work as a robotics engineer in industry.</p>
+<p>I’m teaching an <a href="pick-and-place.html">SO-101 arm</a> to put a plush sheep in a basket. The tricky part is knowing when it worked. What can the robot tell from its gripper alone, and when does it need a camera?</p>
+
+  </section>
+  <section class="selected">
+    <div class="section-title"><h2>Selected projects</h2><a href="projects.html">All projects <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    <article class="project">
+    <a href="pick-and-place.html" class="thumbnail" tabindex="-1" aria-hidden="true"><img src="assets/r0-top-149.jpg" alt="The gripper makes contact with the sheep beside a wicker basket."></a>
+    <div class="project-text">
+      <h3><a href="pick-and-place.html">Teaching an SO-101 to pick and place<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <p>I trained an imitation policy on 50 demonstrations, then tested it on a real arm with a wrist camera and an overhead camera.</p>
+      <ul class="tags"><li>Imitation learning</li><li>ACT</li><li>SO-101</li></ul>
+    </div>
+  </article><article class="project">
+    <a href="gripper-signals.html" class="thumbnail" tabindex="-1" aria-hidden="true"><svg class="graph" viewBox="0 0 600 308" role="img" aria-label="Gripper opening by frame. The fingers close and reopen both in the placement and in the miss.">
+    <g stroke="var(--grid)" stroke-width="1.2" text-anchor="middle"><path d="M42 44V244"/><text x="42" y="270">0</text><path d="M130 44V244"/><text x="130" y="270">50</text><path d="M218 44V244"/><text x="218" y="270">100</text><path d="M306 44V244"/><text x="306" y="270">150</text><path d="M394 44V244"/><text x="394" y="270">200</text><path d="M482 44V244"/><text x="482" y="270">250</text><path d="M570 44V244"/><text x="570" y="270">300</text><path d="M42 244H570"/><text x="22" y="249">0</text><path d="M42 204H570"/><text x="22" y="209">10</text><path d="M42 164H570"/><text x="22" y="169">20</text><path d="M42 124H570"/><text x="22" y="129">30</text><path d="M42 84H570"/><text x="22" y="89">40</text><path d="M42 44H570"/><text x="22" y="49">50</text></g>
+    <g fill="none">
+      <polyline points="42,155.61 43.76,155.61 45.52,169.07 47.28,191.49 49.04,217.09 50.8,232.39 52.56,237.4 54.32,239.51 56.08,240.31 57.84,240.57 59.6,240.57 61.36,240.57 63.12,240.57 64.88,240.57 66.64,240.57 68.4,240.57 70.16,240.57 71.92,240.57 73.68,240.57 75.44,240.57 77.2,240.57 78.96,240.57 80.72,240.57 82.48,240.57 84.24,240.57 86,240.57 87.76,240.57 89.52,235.82 91.28,234.24 93.04,231.6 94.8,226.85 96.56,219.73 98.32,215.77 100.08,210.49 101.84,203.89 103.6,198.88 105.36,194.66 107.12,185.42 108.88,178.83 110.64,173.55 112.4,167.48 114.16,162.47 115.92,156.66 117.68,146.9 119.44,140.83 121.2,138.2 122.96,134.77 124.72,129.75 126.48,128.7 128.24,125.27 130,120.78 131.76,117.88 133.52,117.88 135.28,116.82 137.04,113.39 138.8,112.07 140.56,112.07 142.32,111.02 144.08,110.49 145.84,108.64 147.6,107.59 149.36,106.27 151.12,104.95 152.88,104.95 154.64,103.37 156.4,102.31 158.16,102.31 159.92,101.26 161.68,101.26 163.44,101.26 165.2,99.15 166.96,98.62 168.72,96.24 170.48,94.92 172.24,94.66 174,93.08 175.76,92.81 177.52,92.81 179.28,91.23 181.04,91.76 182.8,90.17 184.56,88.59 186.32,88.33 188.08,87.27 189.84,86.48 191.6,86.22 193.36,84.9 195.12,84.63 196.88,84.63 198.64,82.79 200.4,81.99 202.16,81.73 203.92,81.47 205.68,81.47 207.44,80.41 209.2,80.68 210.96,79.62 212.72,79.09 214.48,76.98 216.24,76.98 218,76.98 219.76,74.34 221.52,77.25 223.28,96.24 225.04,118.41 226.8,123.68 228.56,120.25 230.32,120.25 232.08,118.67 233.84,116.56 235.6,116.3 237.36,112.87 239.12,111.28 240.88,110.49 242.64,108.64 244.4,104.69 246.16,102.31 247.92,100.2 249.68,98.09 251.44,95.45 253.2,95.19 254.96,93.08 256.72,90.44 258.48,89.12 260.24,85.42 262,79.62 263.76,78.56 265.52,76.72 267.28,73.02 269.04,69.86 270.8,66.96 272.56,63 274.32,60.89 276.08,60.62 277.84,59.57 279.6,56.4 281.36,53.5 283.12,52.18 284.88,52.44 286.64,50.07 288.4,51.65 290.16,52.97 291.92,53.23 293.68,57.72 295.44,57.98 297.2,60.36 298.96,61.94 300.72,62.21 302.48,66.16 304.24,72.5 306,74.08 307.76,90.44 309.52,103.37 311.28,103.37 313.04,106.8 314.8,117.09 316.56,136.35 318.32,157.98 320.08,176.72 321.84,190.44 323.6,207.59 325.36,224.74 327.12,232.92 328.88,235.56 330.64,236.08 332.4,236.08 334.16,236.08 335.92,236.08 337.68,236.08 339.44,236.08 341.2,236.08 342.96,236.08 344.72,236.08 346.48,236.08 348.24,236.08 350,236.08 351.76,236.08 353.52,236.08 355.28,236.35 357.04,236.61 358.8,236.61 360.56,236.61 362.32,236.61 364.08,236.61 365.84,236.61 367.6,236.61 369.36,236.61 371.12,236.61 372.88,236.61 374.64,236.61 376.4,236.61 378.16,236.61 379.92,236.61 381.68,236.61 383.44,236.61 385.2,236.61 386.96,236.61 388.72,236.61 390.48,236.61 392.24,236.61 394,236.61 395.76,236.61 397.52,236.61 399.28,236.61 401.04,236.61 402.8,236.61 404.56,236.61 406.32,236.61 408.08,236.61 409.84,236.61 411.6,236.61 413.36,236.61 415.12,236.61 416.88,236.61 418.64,236.61 420.4,236.61 422.16,236.61 423.92,236.61 425.68,236.61 427.44,236.61 429.2,236.61 430.96,236.61 432.72,236.61 434.48,236.61 436.24,236.61 438,236.61 439.76,236.61 441.52,236.61 443.28,236.61 445.04,236.61 446.8,235.56 448.56,229.49 450.32,225 452.08,217.88 453.84,210.49 455.6,204.16 457.36,196.51 459.12,181.99 460.88,172.76 462.64,158.78 464.4,146.37 466.16,139.25 467.92,133.97 469.68,115.77 471.44,108.38 473.2,106.8 474.96,103.63 476.72,101.52 478.48,101.52 480.24,100.73 482,99.15 483.76,99.15 485.52,99.15 487.28,98.62 489.04,98.62 490.8,98.62 492.56,98.62 494.32,98.62 496.08,98.62 497.84,99.41 499.6,99.41 501.36,99.41 503.12,99.41 504.88,100.46 506.64,100.46 508.4,100.99 510.16,100.99 511.92,101.52 513.68,101.52 515.44,102.58 517.2,102.58 518.96,104.16 520.72,104.16 522.48,104.16 524.24,104.16 526,104.69 527.76,104.95 529.52,105.74 531.28,106.53 533.04,106.53 534.8,107.59 536.56,107.59 538.32,108.64 540.08,109.17 541.84,109.17 543.6,109.17 545.36,110.49 547.12,110.75 548.88,111.28 550.64,111.81 552.4,112.6 554.16,113.13 555.92,113.13 557.68,113.13 559.44,114.18 561.2,114.45 562.96,115.77 564.72,116.3 566.48,116.3" stroke="var(--accent)" stroke-width="5" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="42,153.76 43.76,153.76 45.52,161.41 47.28,198.88 49.04,236.61 50.8,240.04 52.56,240.31 54.32,240.57 56.08,240.57 57.84,240.57 59.6,239.25 61.36,239.25 63.12,237.67 64.88,237.4 66.64,232.92 68.4,231.34 70.16,228.17 71.92,226.06 73.68,225.53 75.44,223.42 77.2,218.67 78.96,216.03 80.72,211.28 82.48,211.02 84.24,207.59 86,202.58 87.76,202.05 89.52,198.35 91.28,197.03 93.04,190.7 94.8,187.01 96.56,183.84 98.32,182.26 100.08,177.77 101.84,175.93 103.6,174.34 105.36,170.91 107.12,165.37 108.88,165.11 110.64,163.26 112.4,161.94 114.16,156.93 115.92,155.35 117.68,155.35 119.44,149.54 121.2,147.43 122.96,147.43 124.72,145.85 126.48,140.57 128.24,139.51 130,130.28 131.76,131.86 133.52,130.02 135.28,130.54 137.04,126.06 138.8,126.06 140.56,123.68 142.32,123.95 144.08,115.24 145.84,118.14 147.6,118.14 149.36,117.35 151.12,112.87 152.88,115.5 154.64,114.71 156.4,109.7 158.16,106.53 159.92,107.06 161.68,106.01 163.44,106.01 165.2,103.63 166.96,103.89 168.72,103.89 170.48,106.01 172.24,106.01 174,104.69 175.76,104.69 177.52,104.16 179.28,106.53 181.04,105.48 182.8,104.16 184.56,105.48 186.32,103.63 188.08,106.8 189.84,111.55 191.6,116.3 193.36,118.67 195.12,128.43 196.88,137.67 198.64,141.1 200.4,157.72 202.16,168.27 203.92,176.19 205.68,186.22 207.44,186.74 209.2,193.87 210.96,196.24 212.72,207.85 214.48,208.64 216.24,210.23 218,213.92 219.76,213.92 221.52,229.75 223.28,235.82 225.04,235.82 226.8,236.61 228.56,236.88 230.32,236.88 232.08,236.88 233.84,236.88 235.6,236.88 237.36,236.88 239.12,236.88 240.88,236.88 242.64,236.88 244.4,236.88 246.16,236.88 247.92,237.14 249.68,237.4 251.44,237.4 253.2,237.4 254.96,237.4 256.72,237.4 258.48,237.4 260.24,237.4 262,237.4 263.76,237.4 265.52,237.4 267.28,237.4 269.04,237.4 270.8,237.4 272.56,237.4 274.32,237.4 276.08,237.4 277.84,237.4 279.6,237.4 281.36,237.4 283.12,237.4 284.88,237.4 286.64,237.4 288.4,237.4 290.16,237.4 291.92,237.4 293.68,237.4 295.44,237.4 297.2,237.4 298.96,237.4 300.72,231.86 302.48,228.96 304.24,216.56 306,211.28 307.76,211.81 309.52,198.35 311.28,178.04 313.04,169.86 314.8,158.51 316.56,159.57 318.32,154.29 320.08,149.54 321.84,145.06 323.6,144.26 325.36,142.94 327.12,142.94 328.88,141.63 330.64,143.21 332.4,142.94 334.16,144.53 335.92,146.11 337.68,146.11 339.44,146.9 341.2,147.43 342.96,149.01 344.72,150.6 346.48,151.92 348.24,153.5 350,153.76 351.76,153.76 353.52,153.76 355.28,155.08 357.04,155.35 358.8,155.35 360.56,155.35 362.32,155.35 364.08,155.35 365.84,155.87 367.6,155.87 369.36,155.87 371.12,155.87 372.88,156.66 374.64,156.66 376.4,157.46 378.16,158.25 379.92,158.25 381.68,158.25 383.44,158.25 385.2,159.57 386.96,159.57 388.72,159.83 390.48,159.83 392.24,159.83 394,159.83 395.76,161.68 397.52,198.35 399.28,231.6 401.04,237.67 402.8,240.04 404.56,240.57 406.32,240.57 408.08,240.57 409.84,240.57 411.6,240.57 413.36,240.57 415.12,240.57 416.88,240.57 418.64,240.57 420.4,240.57 422.16,240.57 423.92,240.57 425.68,240.57 427.44,240.57" stroke="#cf783e" stroke-width="5" stroke-dasharray="11 9" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g fill="var(--accent)" stroke="var(--surface)" stroke-width="2">
+      <circle cx="462.64" cy="158.78" r="9"/>
+      <circle cx="314.8" cy="158.51" r="9" fill="#cf783e"/>
+    </g>
+    <g class="labels">
+      <text x="42" y="25">Opening</text><text text-anchor="middle" x="300" y="298">Recorded frame</text>
+      <path d="M350 18h27" stroke="var(--accent)" stroke-width="4"/><text x="385" y="23">Placed</text>
+      <path d="M475 18h27" stroke="#cf783e" stroke-width="4" stroke-dasharray="6 3"/><text x="510" y="23">Missed</text>
+    </g>
+  </svg></a>
+    <div class="project-text">
+      <h3><a href="gripper-signals.html">When a good grasp misses the basket<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <p>I compared gripper readings with video from six runs. The fingers closed and reopened even when the arm missed.</p>
+      <ul class="tags"><li>Evaluation</li><li>Sensor data</li></ul>
+    </div>
+  </article>
+  </section>
+  <section class="latest">
+    <div class="section-title"><h2>Latest writing</h2><a href="writing.html">All writing <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    <ul class="entries"><li><a href="after-release.html">
+    <span class="category"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1 1-5ZM14 6l4 4"/></svg>Blog</span>
+    <span class="entry-title">The last few seconds of a robot demo</span>
+    <time datetime="2026-12-13">Dec 13, 2026</time>
+  </a></li><li><a href="reading-act.html">
+    <span class="category"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Paper notes</span>
+    <span class="entry-title">Why predict a chunk of actions?</span>
+    <time datetime="2026-12-12">Dec 12, 2026</time>
+  </a></li><li><a href="three-frames.html">
+    <span class="category"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4m4-9h5m-5 4h3"/></svg>Learning log</span>
+    <span class="entry-title">A three-frame offset in my demonstrations</span>
+    <time datetime="2026-12-11">Dec 11, 2026</time>
+  </a></li></ul>
+  </section></main>
+  </div>
+  <footer class="wrap"><span>© 2026 Yanchao Jiang</span><a href="#top">Back to top <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M12 20V4M5 11l7-7 7 7"/></svg></a></footer>
+</body>
+</html>
